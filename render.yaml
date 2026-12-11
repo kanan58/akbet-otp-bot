@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: akbet-otp-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:api --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: API_KEY
+        generateValue: true
+      - key: OTP_SECRET
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.12.7

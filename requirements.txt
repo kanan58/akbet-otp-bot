@@ -1,0 +1,4 @@
+python-telegram-bot>=21,<22
+psycopg[binary]>=3.2
+fastapi>=0.115
+uvicorn>=0.30
